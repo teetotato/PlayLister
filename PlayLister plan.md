@@ -7,7 +7,7 @@
 - Status: Core built and working (149 tests pass; 4 live videos fully matched, 50 songs). The UI was checked in a browser by the user and works. Remaining: first git commit (T-019, needs the user's go-ahead) and the long-mix rate-limit test (T-020, needs a URL).
 - Plan created: 2026-10-29
 - Last updated: 2026-10-29
-- Last synced commit: f0be8a2 (initial commit on `master`; no remote yet, see T-028)
+- Last synced commit: f0be8a2 (initial commit on `master`; remote `origin` = https://github.com/teetotato/PlayLister, private)
 - Current phase: P0 to P4 done; P5 follow-up: T-017, T-018, T-021 to T-026 done; T-019 and T-020 open
 
 ## 1. Overview
@@ -307,7 +307,7 @@ tests/
   - Details: Confirm `.gitignore` covers `.venv/`, `__pycache__/`, `.pytest_cache/`, `.env`. Commit following the convention in section 6. A single baseline commit is acceptable because the work was not committed per task. Do not commit without the user asking.
   - Acceptance: `git log` shows the commit(s); `git status` is clean; no `.venv` or `__pycache__` in the commit.
 
-- [ ] **T-028 · Publish the repo to GitHub** — Status: Todo (blocked: no `gh` CLI installed, no remote, and the user has to sign in to GitHub)
+- [x] **T-028 · Publish the repo to GitHub** — Status: Done (2026-10-29: GitHub CLI 2.103.3 installed with winget, signed in as `teetotato` via the browser device code; private repo https://github.com/teetotato/PlayLister created with `gh repo create PlayLister --private --source . --push`; `master` tracks `origin/master`)
   - Depends on: T-019
   - Details: Create a GitHub repository (default to private unless the user says public; the repo holds code, docs and fixtures with YouTube/iTunes metadata, no secrets), then `git remote add origin <url>` and `git push -u origin master`. Either the user creates an empty repo and gives its URL (Git Credential Manager asks them to sign in on the first push), or installs the GitHub CLI (`winget install GitHub.cli`) and runs `gh auth login`, after which `gh repo create PlayLister --private --source . --push` does all of it. Never put a token in the remote URL or in files.
   - Acceptance: `git remote -v` shows the origin; `git status -sb` shows `master` tracking `origin/master`; the repo is visible on GitHub with the right visibility.
@@ -392,7 +392,8 @@ Added by the dev-update on 2026-10-29. Do not build unless promoted to a task.
 - **Basic CI/lint** (`pytest`, `ruff`) once the repo has commits (T-019).
 
 ## 13. Session Log
-(Newest entry first; the older entries below the first seven are in chronological order.)
+(Newest entry first; the older entries below the first eight are in chronological order.)
+- 2026-10-29 (GitHub) — T-028 done: private repo https://github.com/teetotato/PlayLister, pushed. The `gh` login stays on this machine (`gh auth logout` removes it). Push later changes with `git push`. **Next up: T-020 (needs a 30+ song mix URL).**
 - 2026-10-29 (first commit) — T-019 done: commit `f0be8a2` (59 files). GitHub push (T-028) not done: `gh` is not installed and there is no remote; needs the user to create/sign in. **Next up: T-028 once the user chooses visibility and creates the repo or installs `gh`; T-020 needs a 30+ song mix URL.**
 - 2026-10-29 (artist-less rows) — T-027 / D-026: multi-artist mixes now list their artist-less chapter titles as `artist_unknown` rows (plain text, timestamp, no link). `pytest -q`: 149 passed; live API and page code checked on `sunRCbqQ1CM` (23 rows). Possible follow-up: a duplicate like `Strawberry Face` (chapter) vs `STRAWBERRY FIELDS` (Music section) shows twice because the names differ too much to merge. **Next up: T-019 (first commit, when the user says so), T-020 (needs a 30+ song mix URL).**
 - 2026-10-29 (user check) — The user confirmed in the browser that everything works, which closes T-014. No code changed. **Next up: T-019 (first commit, when the user says so), T-020 (when the user supplies a 30+ song mix).** Optional ideas still in section 12: artist-less rows as plain text, CI/lint, cross-check via the linked video.
