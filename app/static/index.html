@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlayLister</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>PlayLister</h1>
+    <p class="tagline">Paste a YouTube video and get an Apple Music link for every song in it.</p>
+    <form id="form">
+      <input id="url-input" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://www.youtube.com/watch?v=..." aria-label="YouTube video URL">
+      <button id="go-btn" type="submit">Find songs</button>
+    </form>
+    <div id="status" role="status" aria-live="polite"></div>
+    <section id="results"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+ "results": [
+  {
+   "wrapperType": "artist",
+   "artistId": 442122051,
+   "artistName": "Frank Ocean"
+  },
+  {
+   "wrapperType": "artist",
+   "artistId": 1395968648,
+   "artistName": "Frank Ocean (IT)"
+  },
+  {
+   "wrapperType": "artist",
+   "artistId": 1837328247,
+   "artistName": "Frank Ocean (IT)"
+  },
+  {
+   "wrapperType": "artist",
+   "artistId": 1563718614,
+   "artistName": "Frank"
+  },
+  {
+   "wrapperType": "artist",
+   "artistId": 1557031973,
+   "artistName": "Frank \"Francis\" Ocean"
+  }
+ ]
+}

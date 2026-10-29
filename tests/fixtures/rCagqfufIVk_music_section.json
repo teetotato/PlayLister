@@ -1,0 +1,244 @@
+{
+  "header": {
+    "richListHeaderRenderer": {
+      "title": {
+        "simpleText": "Music"
+      },
+      "subtitle": {
+        "simpleText": "10 songs"
+      }
+    }
+  },
+  "cards": [
+    {
+      "videoAttributeViewModel": {
+        "title": "Gossip",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "Currents"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/J67cuSWAzGMlj8d9orcAZjPHsl8RWcXIXkT1d8mGmx9jmXPvXkYpFzuLnucmaqJwVMqxPlSq1GbqPeQy"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "NF0_IUZIUxs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "New Person, Same Old Mistakes",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "Currents"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/J67cuSWAzGMlj8d9orcAZjPHsl8RWcXIXkT1d8mGmx9jmXPvXkYpFzuLnucmaqJwVMqxPlSq1GbqPeQy"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "_9bw_VtMUGA"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Posthumous Forgiveness",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "The Slow Rush"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/NyzedsOoL8vWtdUH41_k3cpbu9mxFnRD6pUbLPdWrOfQ4SKKVYnzHEymGkLj0NLEJW_75jdb6jlETO_5"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "44lWO3qhQMk"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "On Track",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": ""
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://www.gstatic.com/youtube/img/watch/yt_music_channel.jpeg"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "XlmpIRFeI8I"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Borderline",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "The Slow Rush"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/NyzedsOoL8vWtdUH41_k3cpbu9mxFnRD6pUbLPdWrOfQ4SKKVYnzHEymGkLj0NLEJW_75jdb6jlETO_5"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "2g5xkLqIElU"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "The Moment",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "Currents"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/J67cuSWAzGMlj8d9orcAZjPHsl8RWcXIXkT1d8mGmx9jmXPvXkYpFzuLnucmaqJwVMqxPlSq1GbqPeQy"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "3Qpf9pAkUeI"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Sundown Syndrome",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "Sundown Syndrome / Remember Me"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/m_Yhfkl2QPwDke_S74aJeuFemklCenCONp6sz8tBnFTmGyUMNia7ENmfd_-2x4-NF3IfRzthYHSmrKo"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "pWqueQ8JO9E"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Patience",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "Patience"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/HH1QNmj0AMcYgvie1sfA_ZGlnfvtR0oQ6TNYZtGVOyFwOZmO6CPjgV5769GhmAxGpR8Dz-sqc0t0Rytb-g"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "rUmV-MorIKc"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Lost In Yesterday",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "The Slow Rush"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/NyzedsOoL8vWtdUH41_k3cpbu9mxFnRD6pUbLPdWrOfQ4SKKVYnzHEymGkLj0NLEJW_75jdb6jlETO_5"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "utCjuKDXQsE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Reality In Motion",
+        "subtitle": "Tame Impala",
+        "secondarySubtitle": {
+          "content": "Currents"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/J67cuSWAzGMlj8d9orcAZjPHsl8RWcXIXkT1d8mGmx9jmXPvXkYpFzuLnucmaqJwVMqxPlSq1GbqPeQy"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "hQN3RH_xWJg"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

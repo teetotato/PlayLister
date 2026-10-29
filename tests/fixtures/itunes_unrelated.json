@@ -1,0 +1,7 @@
+{
+  "resultCount": 2,
+  "results": [
+    {"wrapperType": "track", "kind": "song", "trackName": "Banana Boat Song", "artistName": "Harry Belafonte", "collectionName": "Calypso", "releaseDate": "1956-01-01T08:00:00Z", "trackViewUrl": "https://music.apple.com/us/album/banana-boat-song/4?i=40&uo=4"},
+    {"wrapperType": "track", "kind": "song", "trackName": "Totally Different", "artistName": "Other Artist", "collectionName": "Elsewhere", "releaseDate": "2001-05-05T07:00:00Z", "trackViewUrl": "https://music.apple.com/us/album/totally-different/5?i=50&uo=4"}
+  ]
+}

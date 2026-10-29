@@ -1,0 +1,221 @@
+{
+  "header": {
+    "richListHeaderRenderer": {
+      "title": {
+        "simpleText": "Music"
+      },
+      "subtitle": {
+        "simpleText": "9 songs"
+      }
+    }
+  },
+  "cards": [
+    {
+      "videoAttributeViewModel": {
+        "title": "Super Rich Kids (Album Version)",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "channel ORANGE"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/0yu8Hk3siMPLzbkwOdGqgFpHlIl8ySOz-Ccj4k9KCuFf0HIF2q8xdjp_jCmOb3WoHk1tawPs4q0bjmnwGQ"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "0XCQNpjWmRE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Forrest Gump",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "channel ORANGE"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/0yu8Hk3siMPLzbkwOdGqgFpHlIl8ySOz-Ccj4k9KCuFf0HIF2q8xdjp_jCmOb3WoHk1tawPs4q0bjmnwGQ"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "BqSro-8_gpU"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "SELF CONTROL",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "Blonde"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/TWBi2M7D8gIwoo3NmhGfoVKI-PuzDunLVYpmLCbeP8Uw2YWpnjttlxmVvpVaO8uSjmLPjHgy6iGXxlPF"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "RKD8sVVTEAA"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "NIGHTS",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "Blonde"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/TWBi2M7D8gIwoo3NmhGfoVKI-PuzDunLVYpmLCbeP8Uw2YWpnjttlxmVvpVaO8uSjmLPjHgy6iGXxlPF"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "Fx3b85eDQvw"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Lost (Album Version)",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "channel ORANGE"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/0yu8Hk3siMPLzbkwOdGqgFpHlIl8ySOz-Ccj4k9KCuFf0HIF2q8xdjp_jCmOb3WoHk1tawPs4q0bjmnwGQ"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "J3DWAJGaf7o"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Chanel",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "Chanel"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/BX6MlAz3oPEBEwSsWn3opfKWhWdEcyhXJOPbFvvy_DrRmZiU_gBH12Cy66M6sDRni9HUkMDdHcorY287"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "xidb8xmuiWI"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "PINK + WHITE",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "Blonde"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/TWBi2M7D8gIwoo3NmhGfoVKI-PuzDunLVYpmLCbeP8Uw2YWpnjttlxmVvpVaO8uSjmLPjHgy6iGXxlPF"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "9cHbvRUALrc"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "SKYLINE TO",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "Blonde"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/TWBi2M7D8gIwoo3NmhGfoVKI-PuzDunLVYpmLCbeP8Uw2YWpnjttlxmVvpVaO8uSjmLPjHgy6iGXxlPF"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "T2FA1BzehdY"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "WHITE FERRARI",
+        "subtitle": "Frank Ocean",
+        "secondarySubtitle": {
+          "content": "Blonde"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/TWBi2M7D8gIwoo3NmhGfoVKI-PuzDunLVYpmLCbeP8Uw2YWpnjttlxmVvpVaO8uSjmLPjHgy6iGXxlPF"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "ToO4VFCoR7U"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

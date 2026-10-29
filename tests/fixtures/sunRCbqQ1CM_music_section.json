@@ -1,0 +1,244 @@
+{
+  "header": {
+    "richListHeaderRenderer": {
+      "title": {
+        "simpleText": "Music"
+      },
+      "subtitle": {
+        "simpleText": "10 songs"
+      }
+    }
+  },
+  "cards": [
+    {
+      "videoAttributeViewModel": {
+        "title": "Early Morning",
+        "subtitle": "Ruck P",
+        "secondarySubtitle": {
+          "content": "Chillhop Essentials Summer 2019"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/HoV_Q7CVP59SidrkuGXWl88QAOHc28rSjD-xMljYaadYfthJEWnG0E-yYMNFadLGcFSDDj02HI6cIARsPQ"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "vU_thGQ1VDs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Cambio",
+        "subtitle": "Relyae",
+        "secondarySubtitle": {
+          "content": "Cambio"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/vLxgin-whJjRLFHuYQrzLhsytR1HEPqrQmzdDdsVGgaspJXRo1y4dPnHh-gipmIJQkMBMt4C42Upnec"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "AF7OfC5XJJQ"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Sweet Time",
+        "subtitle": "Raveena",
+        "secondarySubtitle": {
+          "content": "Sweet Time"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/jvB4vziJY9BtjkPdWR_may77nYrAf1_aglt1VFixaYpZghwb9p8n13F-g6xAHV12PA2-p2SAfploXyc0"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "akVMEAfNZJo"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Take It Further",
+        "subtitle": "Mina Okabe",
+        "secondarySubtitle": {
+          "content": "Take It Further"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/R7Fzhzm93S6yFem13oOeR-x40yDHDDbVn-pra24lWxkcb_se-QGS7cEobYNr2m-2bMxBoM8A96i45r8"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "76eIrpQP0p8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Plein de bisous",
+        "subtitle": "Lewis OfMan",
+        "secondarySubtitle": {
+          "content": "Plein de bisous"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/4iaBE9ByhYNWwjxddOYmcUZRv5fKms0nw1ZO7jfzAcA-QHbHCm_pH-rWBjRADeenNLPtv7TIFHM2dJZb"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "C9xq-2adTmg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Forget About You",
+        "subtitle": "Sture Zetterberg",
+        "secondarySubtitle": {
+          "content": "Praying for Love"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/ZWJlCUdwmCzgXb3bkVHwRD9xE2MicdUTH4TkY9cNzJJ9bidoNrg7prRVc27IqjtWBMOzQxvpl--lW6I"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "gX1Ie5rzIrE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "STRAWBERRY FIELDS",
+        "subtitle": "YOHLU",
+        "secondarySubtitle": {
+          "content": "STRAWBERRY FIELDS"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/IyQa12qwsyu-Z_GJAmK8xZGxGXn_iHvgT2OduhCEj22CrHRh5d1p6WR_wJUYYT4_yJR_O0GjH2gzmFf8"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "yGO1C9YWJv4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Reassurance",
+        "subtitle": "Jeff Bernat",
+        "secondarySubtitle": {
+          "content": "Afterwords"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/zpZGkm_0huCNLWRQVZzjug9bcn6rO-nz6NB30_r7fejQunBUtAnszYERutZx-cd8xHthGeX_eeuOTWxz"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "nbkMQ-vmIzE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Freak",
+        "subtitle": "Harry Linacre",
+        "secondarySubtitle": {
+          "content": "Freak"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/D8T8OXD0JXNrfJM6dsvYj-1eMlHH4pkllIEkjhUofrdkNdJX6qIhMh7BlxN53YWtKBQZ8tfv5GZw2w0Jeg"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "Z0XlWVrtBnA"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "i'm not waiting for you",
+        "subtitle": "Gabriel",
+        "secondarySubtitle": {
+          "content": "the blue album"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/_2PALwRpNdJ_DFtfRkV_vockCE_qzn6tN1a2sEiFirmXR4jrQiDeRY6_P1rHlk4VX2-cuqtZTt9bVhO5"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "nlUOnzeYFtA"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

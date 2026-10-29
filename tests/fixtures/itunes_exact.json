@@ -1,0 +1,8 @@
+{
+  "resultCount": 3,
+  "results": [
+    {"wrapperType": "track", "kind": "song", "trackName": "Gossip", "artistName": "Tame Impala", "collectionName": "Currents", "releaseDate": "2015-07-17T07:00:00Z", "trackViewUrl": "https://music.apple.com/us/album/gossip/1?i=10&uo=4"},
+    {"wrapperType": "track", "kind": "song", "trackName": "Gossip (Live)", "artistName": "Some Cover Band", "collectionName": "Live Covers", "releaseDate": "2019-01-01T08:00:00Z", "trackViewUrl": "https://music.apple.com/us/album/gossip-live/2?i=20&uo=4"},
+    {"wrapperType": "track", "kind": "song", "trackName": "Posthumous Forgiveness", "artistName": "Tame Impala", "collectionName": "The Slow Rush", "releaseDate": "2020-02-14T08:00:00Z", "trackViewUrl": "https://music.apple.com/us/album/posthumous-forgiveness/3?i=30&uo=4"}
+  ]
+}

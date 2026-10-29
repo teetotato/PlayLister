@@ -1,0 +1,127 @@
+:root {
+  --bg: #f6f6f8;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #6b6b70;
+  --accent: #fa2d48;
+  --border: #e3e3e8;
+  --warn-bg: #fff3d6;
+  --warn-text: #7a5200;
+  --error: #b00020;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --card: #1c1c1f;
+    --text: #f2f2f5;
+    --muted: #9a9aa1;
+    --border: #2c2c31;
+    --warn-bg: #3a2e10;
+    --warn-text: #ffd479;
+    --error: #ff6b81;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 { margin: 0 0 4px; }
+.tagline { margin: 0 0 20px; color: var(--muted); }
+
+form { display: flex; gap: 8px; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; cursor: default; }
+
+#status { margin: 16px 0 0; min-height: 1.4em; color: var(--muted); }
+#status.error { color: var(--error); }
+
+.header { margin: 24px 0 12px; }
+.header h2 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.header .count { color: var(--muted); }
+
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.info { display: grid; gap: 2px; min-width: 0; flex: 1; }
+
+.cover {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--border);
+}
+
+.cover.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 1.6rem;
+}
+
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.artist { overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+
+.badge {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; }
+.link { color: var(--accent); font-weight: 600; text-decoration: none; }
+.link.secondary { color: var(--muted); font-weight: 500; }
+.link:hover { text-decoration: underline; }
+.not-found { color: var(--muted); font-style: italic; margin-top: 4px; }

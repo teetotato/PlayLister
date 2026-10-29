@@ -1,0 +1,230 @@
+{
+  "header": {
+    "richListHeaderRenderer": {
+      "title": {
+        "simpleText": "Music"
+      },
+      "subtitle": {
+        "simpleText": "10 songs"
+      }
+    }
+  },
+  "cards": [
+    {
+      "videoAttributeViewModel": {
+        "title": "Take Me To Aruanda",
+        "subtitle": "Astrud Gilberto",
+        "secondarySubtitle": {
+          "content": "The Shadow Of Your Smile"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/d3Bwdq08aRQmtpLxE-QIUpE4wOHWt_uYjO3I6QVcjsCulvTcb7pfvSlb8chf1ec69qrliuTWf0TBUs4"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "dYnBFvEf708"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "The Girl From Ipanema (Mono Version)",
+        "subtitle": "Stan Getz",
+        "secondarySubtitle": {
+          "content": "Getz/Gilberto"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/-mpgZEqi7MZ8IhqdCdeoStpfXNEPZEyZixw5TsY9rOmCoTM7g9zWGU8Vv8GaAbWx9JX2grRgHJwseeE8"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "N-TKOh0zsvU"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Long Black Hair",
+        "subtitle": "Sonia Rosa",
+        "secondarySubtitle": {
+          "content": "Long Black Hair / Morning Coffee"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/eJOFwl6A6zL-YCmvfnQr2l_uXFx19ydQKuXNcmrIqcG6s0CB-imjFnk4YnmRwGmntEA6jdBumZcejg"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "qebKO6KQdQo"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Bim Bom",
+        "subtitle": "João Gilberto",
+        "secondarySubtitle": {
+          "content": "Bim Bom"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://www.gstatic.com/youtube/img/watch/yt_music_channel.jpeg"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Água de Beber",
+        "subtitle": "Astrud Gilberto",
+        "secondarySubtitle": {
+          "content": "The Astrud Gilberto Album"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/qktsweEmAZQsfKTrQmcrolcN74PLuvZr-JkGu0VAHF4Lhnsz35po8cxHCSe_Jkl1RlK_AkaB7HRlG4o"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "iteDBk6k3N8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "So Nice (Summer Samba)",
+        "subtitle": "Marcos Valle",
+        "secondarySubtitle": {
+          "content": "Samba '68"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/2sOG6TX5sK4H3BHKp4cyrIGm1jLtXSJPVrNYlVvI2-fVJbZfVGy--vyFJ8wYxKkWg08Uw3nq0jGVKIVP"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "-sM-BxtS5jQ"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Palhaçada",
+        "subtitle": "Doris Monteiro",
+        "secondarySubtitle": {
+          "content": ""
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://www.gstatic.com/youtube/img/watch/yt_music_channel.jpeg"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Tin Tin Por Tin Tin",
+        "subtitle": "Joao Gilberto",
+        "secondarySubtitle": {
+          "content": "Amoroso"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/pXNC09i-pVKLrRSPhUF4jIpJaWynp3rtLQWY_-tVSiPn5dj7sb7STkSkJi7eP9LfXcA2QOlz2CBciNo"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "QIS_yGvEF28"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Samba De Verão (Edit)",
+        "subtitle": "Marcos Valle",
+        "secondarySubtitle": {
+          "content": "Braziliance! A Música De Marcos Valle"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/3yqMQdt39_h9X4EReVzc3bLKHqtC9BdB_HKwDNyZkJLtCDhc_nskl0k6toD69WdxmehZHxCkDbiVsjXOdA"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "AMyvgyv0340"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Concierto de Aranjuez",
+        "subtitle": "Rosinha De Valença",
+        "secondarySubtitle": {
+          "content": "Um Violão em Primeiro Plano"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/rw0c58l4sxUh_A0RvKaL2bNG9D6llCFJ8ruXKcJUsjFjstU63DN1Z3PNXowRsyBPo56XA8uppVig9wTJkg"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "aSJPHQ4SWbc"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
