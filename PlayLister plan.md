@@ -7,7 +7,7 @@
 - Status: Core built and working (149 tests pass; 4 live videos fully matched, 50 songs). The UI was checked in a browser by the user and works. Remaining: first git commit (T-019, needs the user's go-ahead) and the long-mix rate-limit test (T-020, needs a URL).
 - Plan created: 2026-10-29
 - Last updated: 2026-10-29
-- Last synced commit: n/a (git repo initialised on `master`, no commits yet; everything is untracked)
+- Last synced commit: f0be8a2 (initial commit on `master`; no remote yet, see T-028)
 - Current phase: P0 to P4 done; P5 follow-up: T-017, T-018, T-021 to T-026 done; T-019 and T-020 open
 
 ## 1. Overview
@@ -302,10 +302,15 @@ tests/
   - Details: D-026. `app/models.py`: `Track.status` gains `artist_unknown`. `app/resolve.py` `_title_only_tracklist` now keeps the bare titles when the Music section has several artists (previously returned `[]`). `app/apple.py` `match_song` returns `artist_unknown` for any song without an artist before any request; the artist-less scoring branch in `_candidate_score` and the confidence cap in `_track` were removed as dead code. `app/static/app.js`: `formatTimestamp`, `artist_unknown` branch in `renderTrack`, header count. `scripts/e2e.py` reports `artist_unknown`. Files: `app/models.py`, `app/resolve.py`, `app/apple.py`, `app/static/app.js`, `scripts/e2e.py`, `tests/test_apple.py`, `tests/test_resolve.py`, `tests/test_models.py`.
   - Acceptance (met): `pytest -q` passes (149): an artist-less song makes zero iTunes requests and is `artist_unknown`; `sunRCbqQ1CM` yields 23 rows (10 Music-section songs, 13 chapter titles in video order with timestamps, `Intro` dropped, 4 chapter/Music duplicates merged). Live API for `sunRCbqQ1CM`: 13 `artist_unknown` + 10 `matched`. `app.js` run in Node on that response: header `23 songs (13 without an artist, so no link)`; first row `Go Away` / `At 2:15 in the video` / `Artist not listed, so no Apple Music link`.
 
-- [ ] **T-019 · Make the first git commit(s)** — Status: Todo (needs the user's go-ahead; the repo has no commits and everything is untracked)
+- [x] **T-019 · Make the first git commit(s)** — Status: Done (2026-10-29, `f0be8a2`: one baseline commit of 59 files; `.venv`, caches and `.env` excluded; no secrets or files over 500 KB found before committing)
   - Depends on: none
   - Details: Confirm `.gitignore` covers `.venv/`, `__pycache__/`, `.pytest_cache/`, `.env`. Commit following the convention in section 6. A single baseline commit is acceptable because the work was not committed per task. Do not commit without the user asking.
   - Acceptance: `git log` shows the commit(s); `git status` is clean; no `.venv` or `__pycache__` in the commit.
+
+- [ ] **T-028 · Publish the repo to GitHub** — Status: Todo (blocked: no `gh` CLI installed, no remote, and the user has to sign in to GitHub)
+  - Depends on: T-019
+  - Details: Create a GitHub repository (default to private unless the user says public; the repo holds code, docs and fixtures with YouTube/iTunes metadata, no secrets), then `git remote add origin <url>` and `git push -u origin master`. Either the user creates an empty repo and gives its URL (Git Credential Manager asks them to sign in on the first push), or installs the GitHub CLI (`winget install GitHub.cli`) and runs `gh auth login`, after which `gh repo create PlayLister --private --source . --push` does all of it. Never put a token in the remote URL or in files.
+  - Acceptance: `git remote -v` shows the origin; `git status -sb` shows `master` tracking `origin/master`; the repo is visible on GitHub with the right visibility.
 
 - [ ] **T-020 · Test a long mix (30+ songs) against the iTunes rate limit (Q-2)** — Status: Todo (needs a video URL from the user)
   - Depends on: T-017
@@ -387,7 +392,8 @@ Added by the dev-update on 2026-10-29. Do not build unless promoted to a task.
 - **Basic CI/lint** (`pytest`, `ruff`) once the repo has commits (T-019).
 
 ## 13. Session Log
-(Newest entry first; the older entries below the first six are in chronological order.)
+(Newest entry first; the older entries below the first seven are in chronological order.)
+- 2026-10-29 (first commit) — T-019 done: commit `f0be8a2` (59 files). GitHub push (T-028) not done: `gh` is not installed and there is no remote; needs the user to create/sign in. **Next up: T-028 once the user chooses visibility and creates the repo or installs `gh`; T-020 needs a 30+ song mix URL.**
 - 2026-10-29 (artist-less rows) — T-027 / D-026: multi-artist mixes now list their artist-less chapter titles as `artist_unknown` rows (plain text, timestamp, no link). `pytest -q`: 149 passed; live API and page code checked on `sunRCbqQ1CM` (23 rows). Possible follow-up: a duplicate like `Strawberry Face` (chapter) vs `STRAWBERRY FIELDS` (Music section) shows twice because the names differ too much to merge. **Next up: T-019 (first commit, when the user says so), T-020 (needs a 30+ song mix URL).**
 - 2026-10-29 (user check) — The user confirmed in the browser that everything works, which closes T-014. No code changed. **Next up: T-019 (first commit, when the user says so), T-020 (when the user supplies a 30+ song mix).** Optional ideas still in section 12: artist-less rows as plain text, CI/lint, cross-check via the linked video.
 - 2026-10-29 (covers) — T-026: album covers and year-only dates (D-025). `pytest -q`: 148 passed; page code executed in Node against real API data. Not yet seen in a real browser. **Next up unchanged: T-014 manual browser check (now covers, year, both links, placeholder), T-019, T-020.**
