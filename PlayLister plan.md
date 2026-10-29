@@ -7,7 +7,7 @@
 - Status: Core built and working (165 tests pass; 4 live videos fully matched, 50 songs). The UI was checked in a browser by the user and works. Remaining: first git commit (T-019, needs the user's go-ahead) and the long-mix rate-limit test (T-020, needs a URL).
 - Plan created: 2026-10-29
 - Last updated: 2026-10-29
-- Last synced commit: f0be8a2 (initial commit on `master`; remote `origin` = https://github.com/teetotato/PlayLister, private)
+- Last synced commit: 496e484 (T-029 on `master`, pushed; remote `origin` = https://github.com/teetotato/PlayLister, private)
 - Current phase: P0 to P4 done; P5 follow-up: T-017, T-018, T-021 to T-026 done; T-019 and T-020 open
 
 ## 1. Overview
