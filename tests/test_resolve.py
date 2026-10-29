@@ -4,7 +4,7 @@ from pathlib import Path
 from app.models import FoundSong
 from app.resolve import find_songs
 from app.sources.music_section import extract_music_section
-from app.youtube import VideoData
+from app.youtube import Comment, VideoData
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -18,10 +18,14 @@ def video(description: str = "", chapters=None, music_section=None, title: str =
 
 
 class Fetcher:
-    def __init__(self, comments: list[str]) -> None:
-        self.comments, self.calls = comments, 0
+    """Stands in for fetch_comments. Plain strings are ordinary viewers' comments; pass a Comment
+    with authoritative=True for the pinned or uploader's own comment."""
 
-    def __call__(self) -> list[str]:
+    def __init__(self, comments: list[str | Comment]) -> None:
+        self.comments = [Comment(c, False) if isinstance(c, str) else c for c in comments]
+        self.calls = 0
+
+    def __call__(self) -> list[Comment]:
         self.calls += 1
         return self.comments
 
@@ -162,3 +166,79 @@ def test_cover_art_survives_merging_with_a_tracklist() -> None:
     section = [FoundSong(artist="A2", title="T2", source="music_section", image_url="https://yt3.googleusercontent.com/abc=s200-c")]
     songs = find_songs(video(description=TRACKLIST, music_section=section), Fetcher([]))
     assert [s.image_url for s in songs] == [None, "https://yt3.googleusercontent.com/abc=s200-c", None]
+
+
+def test_borrowed_artists_are_flagged_as_inferred() -> None:
+    songs = find_songs(real_video("rCagqfufIVk"), Fetcher([]))
+    assert [s.artist_inferred for s in songs[:10]] == [False] * 10  # Music section: artist is listed
+    assert [s.artist_inferred for s in songs[10:]] == [True] * 5  # description lines: artist borrowed
+
+
+AUTHOR = "01 One 00:01\n02 Two 02:34\n03 Three 07:04\n04 Four 10:47"
+
+
+def title_only_video() -> VideoData:
+    """Three artists-listed Music songs by one artist, plus wrong auto-chapters."""
+    section = music(("Daniel Caesar", "Ocho Rios", None), ("Daniel Caesar", "Violet", None), ("Daniel Caesar", "Entropy", None))
+    return VideoData(title="t", description="", chapters=[(0, "Wrong A"), (60, "Wrong B"), (120, "Wrong C")], music_section=section)
+
+
+def test_authors_comment_beats_wrong_auto_chapters() -> None:
+    fetcher = Fetcher([Comment(AUTHOR, authoritative=True)])
+    songs = find_songs(title_only_video(), fetcher)
+    titles = [s.title for s in songs]
+    assert titles[:4] == ["One", "Two", "Three", "Four"]
+    assert "Wrong A" not in titles
+    assert all(s.artist == "Daniel Caesar" and s.artist_inferred for s in songs[:4])
+    assert fetcher.calls == 1
+    assert {"Ocho Rios", "Violet", "Entropy"} <= set(titles)  # Music-section songs are kept
+
+
+def test_chapters_are_the_fallback_when_there_is_no_usable_comment() -> None:
+    songs = find_songs(title_only_video(), Fetcher(["great mix!", AUTHOR]))  # AUTHOR here is just a viewer's comment
+    assert [s.title for s in songs[:3]] == ["Wrong A", "Wrong B", "Wrong C"]
+
+
+def test_a_viewers_title_only_list_is_not_trusted() -> None:
+    video_data = video(music_section=music(*[("A", f"S{n}", None) for n in range(10)]))  # full section: comments are checked
+    fetcher = Fetcher(["00:10 intro\n01:20 chorus\n02:30 solo\n03:40 end"])
+    assert pairs(find_songs(video_data, fetcher)) == [("A", f"S{n}") for n in range(10)]
+    assert fetcher.calls == 1
+
+
+def test_comment_with_artist_title_lines_is_accepted_from_anyone() -> None:
+    video_data = video(music_section=music(*[("A", f"S{n}", None) for n in range(10)]))
+    songs = find_songs(video_data, Fetcher(["1. X - Y\n2. P - Q\n3. R - S"]))
+    assert pairs(songs)[:3] == [("X", "Y"), ("P", "Q"), ("R", "S")]
+    assert len(songs) == 13
+
+
+def test_comments_are_not_fetched_for_a_short_music_section() -> None:
+    fetcher = Fetcher([Comment(AUTHOR, authoritative=True)])
+    find_songs(video(music_section=music(("A", "T", None), ("B", "U", None))), fetcher)
+    assert fetcher.calls == 0
+
+
+def test_title_only_comment_needs_a_music_section() -> None:
+    assert find_songs(video(title="No separator"), Fetcher([Comment(AUTHOR, authoritative=True)])) == []
+
+
+def test_real_video_with_wrong_auto_chapters_uses_the_pinned_comment() -> None:
+    def load(name: str):
+        return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+    data = VideoData(
+        title="t",
+        description=(FIXTURES / "ffjjhRSd7Cw_description.txt").read_text(encoding="utf-8"),
+        chapters=[tuple(c) for c in load("ffjjhRSd7Cw_chapters.json")],
+        music_section=extract_music_section({"horizontalCardListRenderer": load("ffjjhRSd7Cw_music_section.json")}),
+    )
+    pinned = Comment((FIXTURES / "ffjjhRSd7Cw_pinned_comment.txt").read_text(encoding="utf-8"), authoritative=True)
+    songs = find_songs(data, Fetcher([pinned]))
+    titles = [s.title for s in songs]
+    assert len(songs) == 36  # the author's list; the 19 wrong chapters are not used
+    assert titles[0] == "Ocho Rios" and titles[-1] == "Always"
+    assert not {"Grace", "Something New", "Golden Child", "Favorite"} & set(titles)  # titles only the wrong chapters had
+    assert {s.artist for s in songs} == {"Daniel Caesar"}
+    assert songs[0].youtube_url and songs[0].image_url  # the Music-section song keeps its extras
+    assert songs[0].timestamp_s == 1 and songs[-1].timestamp_s == 2 * 3600 + 10 * 60 + 25

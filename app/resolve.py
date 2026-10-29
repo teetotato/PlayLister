@@ -7,9 +7,10 @@ from app.apple import normalise
 from app.models import FoundSong
 from app.sources.title import parse_title
 from app.sources.tracklist import MIN_SONGS, parse_chapter_titles, parse_chapters, parse_titles, parse_tracklist
-from app.youtube import VideoData
+from app.youtube import Comment, VideoData
 
 DUPLICATE_RATIO = 90
+MUSIC_SECTION_CAP = 10  # YouTube shows at most this many songs, so a full section suggests there are more
 _BRACKETED = re.compile(r"[\(\[][^\)\]]*[\)\]]")
 
 
@@ -70,32 +71,54 @@ def _shared_artist(music: list[FoundSong]) -> str | None:
     return None
 
 
-def _title_only_tracklist(video: VideoData) -> list[FoundSong]:
-    """Songs listed without artists. They get the artist every Music-section song shares, if any.
+def _with_shared_artist(titles: list[FoundSong], music: list[FoundSong]) -> list[FoundSong]:
+    """Give artist-less songs the artist every Music-section song shares, if any.
 
     With several artists the titles stay artist-less: they are still listed (with their timestamps),
     but never matched, because a bare title like "Child" or "Focus" matches many unrelated songs.
     """
-    titles = _merge(parse_titles(video.description, "description"), parse_chapter_titles(video.chapters))
-    artist = _shared_artist(video.music_section)
-    return [song.model_copy(update={"artist": artist}) for song in titles] if artist else titles
+    artist = _shared_artist(music)
+    if artist is None:
+        return titles
+    return [song.model_copy(update={"artist": artist, "artist_inferred": True}) for song in titles]
 
 
-def find_songs(video: VideoData, comments_fetcher: Callable[[], list[str]]) -> list[FoundSong]:
+def _comment_tracklist(comments: list[Comment], music: list[FoundSong]) -> list[FoundSong]:
+    """The first comment that holds a tracklist. Anyone's comment may list `Artist - Title` lines,
+    but title-only lists are only trusted from the pinned or uploader's own comment, and only
+    for videos that have a Music section (i.e. are music), so a viewer's timestamps are not read as songs."""
+    for comment in comments:
+        songs = parse_tracklist(comment.text, "comment")
+        if not songs and comment.authoritative and music:
+            songs = _with_shared_artist(parse_titles(comment.text, "comment"), music)
+        if songs:
+            return songs
+    return []
+
+
+def find_songs(video: VideoData, comments_fetcher: Callable[[], list[Comment]]) -> list[FoundSong]:
+    music = video.music_section
     tracklist = _merge(
         parse_tracklist(video.description, "description"),
         parse_chapters(video.chapters),
     )
-    if not tracklist and video.music_section:
-        tracklist = _title_only_tracklist(video)
-    songs = _merge(tracklist, video.music_section) if tracklist else list(video.music_section)
-    if songs:
-        return songs
+    if tracklist:
+        return _merge(tracklist, music)
 
-    for comment in comments_fetcher():
-        from_comment = parse_tracklist(comment, "comment")
-        if from_comment:
-            return from_comment
+    # No `Artist - Title` tracklist. Title-only chapters can be wrong (YouTube's auto-generated ones
+    # often are), so when the video's author may have listed the real songs in a comment, look there first.
+    title_only = (
+        _with_shared_artist(_merge(parse_titles(video.description, "description"), parse_chapter_titles(video.chapters)), music)
+        if music else []
+    )
+    if not music or title_only or len(music) >= MUSIC_SECTION_CAP:
+        from_comments = _comment_tracklist(comments_fetcher(), music)
+        if from_comments:
+            return _merge(from_comments, music)
+    if title_only:
+        return _merge(title_only, music)
+    if music:
+        return list(music)
 
     from_title = parse_title(video.title)
     return [from_title] if from_title else []

@@ -166,3 +166,24 @@ def test_title_only_fixtures() -> None:
     assert len(parse_titles(text, "description")) == 15
     chapters = [tuple(c) for c in json.loads((FIXTURES / "sunRCbqQ1CM_chapters.json").read_text(encoding="utf-8"))]
     assert len(parse_chapter_titles(chapters)) == 17  # 18 chapters minus "Intro"
+
+
+def test_numbered_list_with_trailing_timestamps_and_no_artists() -> None:
+    from app.sources.tracklist import parse_titles
+
+    songs = parse_titles(lines("[ Timeline ]", "", "01 Ocho Rios 00:01", "02 Get You (ft. Kali Uchis) 02:34", "03 Take Me Away 07:04",
+                               "04 Best Part (ft. H.E.R) 01:01:09"), "comment")
+    assert [s.title for s in songs] == ["Ocho Rios", "Get You (ft. Kali Uchis)", "Take Me Away", "Best Part (ft. H.E.R)"]
+    assert songs[3].timestamp_s == 3669
+
+
+def test_list_numbers_are_removed_only_from_a_real_numbered_run() -> None:
+    from app.sources.tracklist import parse_titles
+
+    songs = parse_titles(lines("00:10 21 Savage Intro", "01:10 99 Problems", "02:10 3 Doors Down"), "description")
+    assert [s.title for s in songs] == ["21 Savage Intro", "99 Problems", "3 Doors Down"]  # timestamps lead: nothing stripped
+
+
+def test_numbered_artist_title_lines() -> None:
+    songs = parse_tracklist(lines("01 Artist A - Song A 00:01", "02 Artist B - Song B 02:34", "03 Artist C - Song C 05:00"), "comment")
+    assert pairs(songs) == [("Artist A", "Song A"), ("Artist B", "Song B"), ("Artist C", "Song C")]

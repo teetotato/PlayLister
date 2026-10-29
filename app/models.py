@@ -11,6 +11,7 @@ class FoundSong(BaseModel):
     timestamp_s: int | None = None
     youtube_url: str | None = None  # the original recording's own YouTube video (Music section only)
     image_url: str | None = None  # cover art from the Music card (Music section only)
+    artist_inferred: bool = False  # the artist was borrowed from the Music section, not listed for this song
 
 
 class Track(BaseModel):

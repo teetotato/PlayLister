@@ -75,12 +75,40 @@ def _runs(parsed: list[tuple[int, FoundSong]]) -> list[list[FoundSong]]:
     return runs
 
 
+_LIST_NUMBER = re.compile(r"^(\d{1,3})\s+(?=\S)")
+
+
+def _strip_list_numbers(text: str) -> str:
+    """Drop the numbers of a numbered list (`01 Ocho Rios 00:01`, `02 Get You 02:34`, ...).
+
+    Only runs of at least MIN_SONGS lines numbered n, n+1, n+2, ... are touched, so a lone
+    title that starts with a number (`21 Savage`) is left alone.
+    """
+    lines = text.splitlines()
+    runs: list[list[tuple[int, int, int]]] = []  # (line index, number, where the title starts)
+    for index, line in enumerate(lines):
+        match = _LIST_NUMBER.match(_DECORATION.sub("", line.strip()))
+        if not match:
+            continue
+        entry = (index, int(match.group(1)), match.end())
+        if runs and runs[-1][-1][1] + 1 == entry[1]:
+            runs[-1].append(entry)
+        else:
+            runs.append([entry])
+    for run in runs:
+        if len(run) >= MIN_SONGS:
+            for index, _, start in run:
+                lines[index] = _DECORATION.sub("", lines[index].strip())[start:]
+    return "\n".join(lines)
+
+
 def parse_tracklist(text: str, source: str) -> list[FoundSong]:
     """Songs from `Artist <sep> Title` lines, optionally with an index and/or timestamp.
 
     Lines carrying an index or timestamp count as a tracklist when there are at
     least MIN_SONGS of them; otherwise a run of MIN_SONGS consecutive plain lines does.
     """
+    text = _strip_list_numbers(text)
     strong: list[FoundSong] = []
     weak: list[tuple[int, FoundSong]] = []
     for number, raw in enumerate(text.splitlines()):
@@ -132,7 +160,7 @@ def parse_titles(text: str, source: str) -> list[FoundSong]:
     Only lines carrying a timestamp or an index count, and there must be at least MIN_SONGS.
     """
     songs = []
-    for raw in text.splitlines():
+    for raw in _strip_list_numbers(text).splitlines():
         prepared = _strip_timestamp(raw)
         if prepared is None:
             continue

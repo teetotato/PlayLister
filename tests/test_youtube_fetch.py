@@ -73,9 +73,12 @@ def test_fetch_comments_pinned_first_and_limited(monkeypatch) -> None:
 
     def fake(video_id, opts):
         seen.update(opts)
-        return {"comments": [{"text": "b"}, {"text": "pinned", "is_pinned": True}, {"text": ""}, {"text": "c"}]}
+        return {"comments": [{"text": "b"}, {"text": "pinned", "is_pinned": True}, {"text": ""}, {"text": "c"},
+                             {"text": "by the uploader", "author_is_uploader": True}]}
 
     monkeypatch.setattr(youtube, "_ydl_info", fake)
-    assert fetch_comments("sunRCbqQ1CM", 2) == ["pinned", "b"]
+    comments = fetch_comments("sunRCbqQ1CM", 3)
+    assert [c.text for c in comments] == ["pinned", "by the uploader", "b"]  # pinned, then uploader, then top
+    assert [c.authoritative for c in comments] == [True, True, False]
     assert seen["getcomments"] is True
-    assert seen["extractor_args"]["youtube"]["max_comments"][0] == "2"
+    assert seen["extractor_args"]["youtube"]["max_comments"][0] == "3"

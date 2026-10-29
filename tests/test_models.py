@@ -5,7 +5,7 @@ def test_found_song_defaults() -> None:
     song = FoundSong(title="Gossip", source="description")
     assert song.model_dump() == {
         "artist": None, "title": "Gossip", "album": None,
-        "source": "description", "timestamp_s": None, "youtube_url": None, "image_url": None,
+        "source": "description", "timestamp_s": None, "youtube_url": None, "image_url": None, "artist_inferred": False,
     }
 
 

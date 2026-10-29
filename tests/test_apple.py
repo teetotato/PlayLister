@@ -248,3 +248,44 @@ def test_artwork_is_enlarged_and_limited_to_apples_image_host() -> None:
 def test_not_found_tracks_have_no_artwork() -> None:
     track = run_match(found("Gossip", "Tame Impala"), always("itunes_unrelated.json"))
     assert track.status == "not_found" and track.artwork_url is None
+
+
+def _cand(title: str, artist: str = "Daniel Caesar") -> dict:
+    return {"trackName": title, "artistName": artist, "collectionName": "NEVER ENOUGH",
+            "releaseDate": "2023-04-03T07:00:00Z", "trackViewUrl": f"https://music.apple.com/{title}"}
+
+
+def test_a_near_miss_title_by_the_right_artist_is_never_confident() -> None:
+    track = run_match(found("Unstable", "Daniel Caesar"), lambda r: httpx.Response(200, json={"results": [_cand("Unstoppable")]}))
+    assert track.status == "low_confidence"  # not "matched": the title is only 84% alike
+
+
+def test_a_different_title_by_the_right_artist_is_not_offered() -> None:
+    for wanted, offered in (("Love Me", "Let Me Go"), ("New Orleans", "Neu Roses (Transgressor's Song)"), ("The Deal", "THE GLADE")):
+        apple.clear_cache()
+        track = run_match(found(wanted, "Daniel Caesar"), lambda r, o=offered: httpx.Response(200, json={"results": [_cand(o)]}))
+        assert track.status == "not_found", wanted
+        assert track.apple_url is None
+
+
+def test_small_typos_in_the_title_still_match() -> None:
+    track = run_match(found("Feeling Like We Only Go Backwards", "Tame Impala"),
+                      lambda r: httpx.Response(200, json={"results": [_cand("Feels Like We Only Go Backwards", "Tame Impala")]}))
+    assert track.status == "matched"
+
+
+def _inferred(title: str) -> FoundSong:
+    return FoundSong(artist="Daniel Caesar", title=title, source="chapters", timestamp_s=60, artist_inferred=True)
+
+
+def test_an_inferred_artist_is_dropped_when_the_song_is_not_theirs() -> None:
+    track = run_match(_inferred("Grace"), lambda r: httpx.Response(200, json={"results": []}))
+    assert track.status == "artist_unknown"
+    assert track.found.artist is None and track.found.title == "Grace" and track.found.timestamp_s == 60
+    assert track.apple_url is None
+
+
+def test_an_inferred_artist_still_links_when_the_song_is_theirs() -> None:
+    track = run_match(_inferred("Unstoppable"), lambda r: httpx.Response(200, json={"results": [_cand("Unstoppable")]}))
+    assert track.status == "matched"
+    assert track.found.artist == "Daniel Caesar"

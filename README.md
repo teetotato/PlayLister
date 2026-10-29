@@ -46,9 +46,10 @@ python scripts/e2e.py --compare before.json
 
 1. YouTube's **Music section** (the structured song list under the description; YouTube shows at most 10 songs).
 2. A **tracklist** in the description or the chapters, in lines like `00:00 Artist - Title`, `1. Artist - Title` or `Artist - Title 3:45`.
-3. Results of 1 and 2 are merged and de-duplicated.
-4. Only if nothing was found: the **top comments** (a comment that contains a tracklist).
-5. Only if still nothing: the **video title** (`Artist - Title`).
+3. If the video has no such tracklist, the **author's comment**: the pinned (or the uploader's own) comment is read when the chapters only have song names (YouTube's automatic chapters are often wrong) or when the Music section is full, because then the video probably has more songs. Lists like `01 Song Title 00:01` work too. Other people's comments are used only when they list `Artist - Title`.
+4. Song names without artists get the artist of the Music section when all its songs share one.
+5. The lists are merged and de-duplicated; the Music section's own details (artist, album, cover) win.
+6. Only if nothing was found: the **video title** (`Artist - Title`).
 
 Each song is then matched on Apple Music through the iTunes API. PlayLister looks up the artist's own songs first, so covers, karaoke and piano versions by other artists are not picked; a plain text search is only the fallback, and results that look like covers are penalised. Rows can be:
 

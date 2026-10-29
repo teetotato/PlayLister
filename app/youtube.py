@@ -124,8 +124,14 @@ def fetch_video(video_id: str, client: httpx.Client | None = None) -> VideoData:
     )
 
 
-def fetch_comments(video_id: str, limit: int) -> list[str]:
-    """Comment texts, pinned first; at most `limit`. Top-level comments only."""
+@dataclass
+class Comment:
+    text: str
+    authoritative: bool  # pinned, or written by the video's own uploader
+
+
+def fetch_comments(video_id: str, limit: int) -> list[Comment]:
+    """Top-level comments, pinned first, then the uploader's own; at most `limit`."""
     opts = {
         "getcomments": True,
         "extractor_args": {"youtube": {
@@ -135,5 +141,5 @@ def fetch_comments(video_id: str, limit: int) -> list[str]:
     }
     info = _ydl_info(video_id, opts)
     comments = [c for c in info.get("comments") or [] if c.get("text")]
-    comments.sort(key=lambda c: not c.get("is_pinned"))
-    return [c["text"] for c in comments[:limit]]
+    comments.sort(key=lambda c: (not c.get("is_pinned"), not c.get("author_is_uploader")))
+    return [Comment(c["text"], bool(c.get("is_pinned") or c.get("author_is_uploader"))) for c in comments[:limit]]

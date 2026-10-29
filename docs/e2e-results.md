@@ -26,6 +26,13 @@ The first 5 matched links of each video (15 in total) were fetched: all returned
 1. **Multi-artist mixes with title-only tracklists cannot be linked.** `sunRCbqQ1CM` has 18 chapters (`Go Away`, `Dance With Me`, ...) without artist names. They are now listed as `artist_unknown` rows (plain text with the video timestamp, no link; D-026): 23 rows = 10 matched Music-section songs + 13 artist-less titles. A trial that tried to link them matched 12 of 13 to unrelated songs (e.g. `Child` -> `Sweet Child O' Mine`). Only Claude-based parsing (needs an API key) could resolve the artists. One chapter and a Music-section song can be the same song under different names (`Strawberry Face` vs `STRAWBERRY FIELDS`) and then show twice.
 2. (Closed) The browser UI was confirmed working by the user on 2026-10-29. Earlier note: the UI was first not exercised in a real browser: the API and static files were verified over HTTP (`/`, `/app.js`, `/api/health`, `/api/playlist`) and `app.js` passes `node --check`. The manual UI checks in T-014 (loading text, badge, inline error, console) are still to be done by hand.
 
-## iTunes rate limit (Q-2)
+## iTunes rate limit (Q-2): resolved by T-020
 
-No 403/429 was seen: 36 searches across the three videos, run with concurrency 3, all succeeded. Mixes of 30+ songs have not been tried.
+- The user's video `ffjjhRSd7Cw` (26 songs, a single artist) finished in 11 s with no errors.
+- Stress test, because one artist needs few requests: 45 well-known songs by 45 different artists through `match_all` (each artist costs an artist search and a lookup, plus fallbacks). It took 36 s and made 92 requests (about 150 per minute): every response was HTTP 200, no 403/429, no request gave up after retries. 44 matched; 1 `not_found` (Mount Kimbie - Blood and Peaches). No delay or lower concurrency is needed.
+
+## Daniel Caesar playlist `ffjjhRSd7Cw` (user's video)
+
+First run: 26 rows, because YouTube's automatic chapters were wrong (`Grace`, `Something New`, `Favorite`, ... are not his songs) and several near-miss titles were linked to other songs. That exposed D-027 (title thresholds; a borrowed artist is not claimed when the song is not theirs). The user then pointed out that the author's pinned comment lists the real songs, so comments are now read before title-only chapters (D-028).
+
+Now: 36 songs, 36 matched, 10 s. Sources: Music section 10 + pinned comment 26. The typo in the author's list (`Hole Me Down`) still resolves to `Hold Me Down`. The other videos are unchanged (checked with `--compare`). Cost: a comment fetch (a few seconds) for videos whose Music section is full.

@@ -22,7 +22,8 @@ LOOKUP_URL = "https://itunes.apple.com/lookup"
 LOOKUP_LIMIT = 200
 ARTIST_MATCH_RATIO = 90
 PARTIAL_ARTIST_FACTOR = 0.97
-MIN_TITLE_RATIO = 60
+MIN_TITLE_RATIO = 80  # titles less alike than this are different songs ("Love Me" vs "Let Me Go")
+EXACT_TITLE_RATIO = 90  # below this a song can be at most low confidence ("Unstable" vs "Unstoppable")
 MIN_ARTIST_RATIO = 60
 ARTWORK_SIZE = 200
 COVER_PENALTY = 40
@@ -199,7 +200,10 @@ def _candidate_score(song: FoundSong, candidate: dict) -> float:
         return 0.0
     if song.album and fuzz.ratio(_score_text(song.album), _score_text(candidate.get("collectionName", ""))) >= ALBUM_MATCH_RATIO:
         score += ALBUM_BONUS
-    return max(score - _version_penalty(song, candidate), 0.0)
+    score = max(score - _version_penalty(song, candidate), 0.0)
+    if title_ratio < EXACT_TITLE_RATIO:  # a near-miss title is never confident, however well the artist fits
+        score = min(score, config.MATCH_THRESHOLD - 1)
+    return score
 
 
 def _best(song: FoundSong, candidates: list[dict]) -> tuple[float, dict | None]:
@@ -274,7 +278,11 @@ async def match_song(
                     score, best = retry_score, retry_best
     except ITunesError:
         return Track(found=song, status="not_found", score=0.0)
-    return _track(song, score, best)
+    track = _track(song, score, best)
+    if song.artist_inferred and track.status == "not_found":
+        # The artist was only guessed from the Music section, so do not claim it for a song that isn't theirs.
+        return Track(found=song.model_copy(update={"artist": None}), status="artist_unknown", score=0.0)
+    return track
 
 
 async def match_all(songs: list[FoundSong]) -> list[Track]:

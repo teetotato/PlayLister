@@ -1,0 +1,237 @@
+{
+  "header": {
+    "richListHeaderRenderer": {
+      "title": {
+        "simpleText": "Music"
+      },
+      "subtitle": {
+        "simpleText": "10 songs"
+      }
+    }
+  },
+  "cards": [
+    {
+      "videoAttributeViewModel": {
+        "title": "Ocho Rios",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "NEVER ENOUGH"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/8p_xn4xVR8TrVF9JIy_vFxSTU4L_mjlVu0eUMCfT0tjZtaSyOF5uzuPzLFkvhCbQhwmqPO1rOkdZNFsU"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "FNmmO5hcKlE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Get You (feat. Kali Uchis)",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": ""
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://www.gstatic.com/youtube/img/watch/yt_music_channel.jpeg"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Take Me Away (feat. Syd)",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "Freudian"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/UG-TOebohrsQ4y04qCjYcfqF9AsMuKD2QWg57ZaVasCP6YJOqd_3KDQf4nKhTe3VIlNE9HNYRXszJ3xSlA"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "4FMWXCpBwTI"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Do You Like Me?",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "NEVER ENOUGH"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/8p_xn4xVR8TrVF9JIy_vFxSTU4L_mjlVu0eUMCfT0tjZtaSyOF5uzuPzLFkvhCbQhwmqPO1rOkdZNFsU"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "I-HnlgUPHtE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Disillusioned",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "NEVER ENOUGH"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/8p_xn4xVR8TrVF9JIy_vFxSTU4L_mjlVu0eUMCfT0tjZtaSyOF5uzuPzLFkvhCbQhwmqPO1rOkdZNFsU"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "FUGoGFshAVw"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Violet",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "Violet"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/kM82ZAjYn-w3-i088xhqG3DVSegy9W-c3lwvIDN5--pZ_b79tZmk1O1L-fjnEaN40m5p_46jbx66PStF"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "0X0nqUn6Ci0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Let Me Go",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "NEVER ENOUGH"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/8p_xn4xVR8TrVF9JIy_vFxSTU4L_mjlVu0eUMCfT0tjZtaSyOF5uzuPzLFkvhCbQhwmqPO1rOkdZNFsU"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "UMtEAAZhgrM"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Please Do Not Lean",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "NEVER ENOUGH (Bonus Version)"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/Kss5e6lU-h9-EPa6mIOiTwwf1-AxnvGs6R7pC8Yok_zlYRYPOu97Q2UATmVoN8-zOgXiS54rRiFeJaQ"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "Is4lgBBGPDM"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "Pain Is Inevitable",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "NEVER ENOUGH"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/8p_xn4xVR8TrVF9JIy_vFxSTU4L_mjlVu0eUMCfT0tjZtaSyOF5uzuPzLFkvhCbQhwmqPO1rOkdZNFsU"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "935VHTvzJdg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "videoAttributeViewModel": {
+        "title": "ENTROPY",
+        "subtitle": "Daniel Caesar",
+        "secondarySubtitle": {
+          "content": "CASE STUDY 01"
+        },
+        "image": {
+          "sources": [
+            {
+              "url": "https://yt3.googleusercontent.com/Gg88v5K19IZo7kND6iM2K6yhqxqrRtr-8mdXTyZZoLccXSs0Pw2WtJ_fmK20oSVkkcdvoM2bXfv0_e25PA"
+            }
+          ]
+        },
+        "onTap": {
+          "innertubeCommand": {
+            "watchEndpoint": {
+              "videoId": "CLx631jSEug"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
